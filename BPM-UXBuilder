@@ -1,0 +1,90 @@
+● BPM-UXBuilder Application Structure
+
+  This is Chorus UX Builder, an enterprise low-code/no-code UI builder 
+  platform for designing and publishing user interfaces that integrate 
+  with SS&C's Chorus BPM platform and Blue Prism.
+
+  Application Type
+
+  Full-stack web application with:
+  - Frontend: Angular 19 monorepo with multiple applications
+  - Backend: Spring Boot 3.4.3 REST API (Java 17)
+  - Architecture: Microservices-based with clear UI/service separation 
+
+  Main Directory Structure
+
+  BPM-UXBuilder/
+  ├── uxbuilder-ui/          # Frontend Angular monorepo
+  │   ├── projects/
+  │   │   ├── builder-app/        # Main designer interface (port 4200)
+  │   │   ├── renderer-app/       # Runtime renderer (port 4201)       
+  │   │   ├── preview-app/        # Design preview (port 4202)
+  │   │   ├── uxb-chorus-form/    # Web component for Chorus
+  │   │   ├── document-viewer-app/# Document viewing
+  │   │   └── shared-lib/         # Shared Angular library
+  │   ├── package.json
+  │   └── angular.json
+  │
+  └── uxbuilder-services/    # Backend Spring Boot services
+      ├── src/main/
+      │   ├── java/com/ssnc/uxbuilder/
+      │   │   ├── controller/     # REST API endpoints
+      │   │   ├── services/       # Business logic
+      │   │   ├── dao/            # Data access layer
+      │   │   ├── dto/            # Data transfer objects
+      │   │   └── config/         # Spring configuration
+      │   └── resources/
+      │       ├── application.yml # Main config
+      │       ├── db/migration/   # Flyway migrations
+      │       └── static/         # Built Angular apps
+      └── pom.xml
+
+  Technology Stack
+
+  Frontend:
+  - Angular 19.2.11
+  - NgRx 19.2.0 (state management)
+  - PrimeNG 19.1.3 (UI components)
+  - CKEditor 5, ngx-translate, RxJS
+  - Build: Angular CLI, esbuild
+
+  Backend:
+  - Spring Boot 3.4.3 (Java 17)
+  - Spring Security (JWT, OAuth2/OIDC, SAML2)
+  - Spring Data JPA + Flyway migrations
+  - Databases: Oracle, SQL Server, PostgreSQL, H2, Elasticsearch       
+  - Maven build system
+
+  Architecture
+
+  Three-Tier Pattern:
+  1. Presentation Layer: Angular apps (builder, renderer, preview)     
+  2. API Layer: Spring Boot REST controllers
+  3. Data Layer: JPA repositories with RDBMS or Elasticsearch
+
+  Key Applications:
+  - builder-app: Main UI designer where users create interfaces        
+  - renderer-app: Executes/displays published applications
+  - preview-app: Real-time preview during design
+  - uxb-chorus-form: Embeddable web component for Chorus integration   
+
+  Key Entry Points
+
+  Frontend:
+  - Builder: uxbuilder-ui/projects/builder-app/src/main.ts
+  - Renderer: uxbuilder-ui/projects/renderer-app/src/main.ts
+  - Preview: uxbuilder-ui/projects/preview-app/src/main.ts
+
+  Backend:
+  - Main: uxbuilder-services/src/main/java/com/ssnc/uxbuilder/ChorusUXB
+  uilderApplication.java
+  - Port: 9090
+
+  Configuration:
+  - Frontend: uxbuilder-ui/angular.json, package.json, proxy.conf.js   
+  - Backend: uxbuilder-services/src/main/resources/application.yml     
+  - Database: uxbuilder-services/src/main/resources/db/migration/      
+
+  The application supports multi-database backends, multiple
+  authentication methods, and can be deployed standalone or embedded   
+  within Chorus/BluePrism environments.
